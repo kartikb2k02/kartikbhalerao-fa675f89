@@ -3,6 +3,7 @@ import { blogPosts } from "@/data/blogPosts";
 import { getMarkdownContent } from "@/lib/getMarkdownContent";
 import { BlogPostDetail } from "@/components/BlogPostDetail";
 import { MonetizationGrowthDetail } from "@/components/MonetizationGrowthDetail";
+import { AiModeRankingDetail } from "@/components/AiModeRankingDetail";
 import { pageMetadata, toOgImage, absoluteUrl, BASE_URL } from "@/lib/seo";
 
 const publishedPosts = blogPosts.filter((post) => !post.comingSoon);
@@ -59,6 +60,8 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
   const custom =
     post.slug === "monetization-models-growth-engines" ? (
       <MonetizationGrowthDetail post={post} />
+    ) : post.slug === "how-to-rank-in-google-ai-mode" ? (
+      <AiModeRankingDetail post={post} />
     ) : null;
 
   const content = custom ? "" : getMarkdownContent(post.slug, post);

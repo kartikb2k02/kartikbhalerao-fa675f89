@@ -26,6 +26,51 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    id: 17,
+    title: "How to Rank in Google AI Mode",
+    excerpt:
+      "The December 2026 field guide. Eight findings from Moz, Ahrefs, Semrush, SE Ranking, Seer and SISTRIX, seven companies with receipts, and the four myths Google has killed itself.",
+    category: "growth",
+    date: "2026-12-01",
+    readTime: "11 min read",
+    tags: ["AI Search", "SEO", "Google AI Mode", "Growth", "Content Strategy"],
+    image: "/lovable-uploads/blog/how-to-rank-in-google-ai-mode.webp",
+    slug: "how-to-rank-in-google-ai-mode",
+    featured: true,
+    faq: [
+      {
+        question: "Does ranking #1 on Google get you cited in AI Mode?",
+        answer:
+          "Usually not. Moz checked about 40,000 queries and found only 12% of AI Mode citations were the same URL as a top-10 organic result; only about 1 in 5 matched even at the domain level. Ahrefs saw the same drift in AI Overviews, where top-10 overlap fell from 76% in July 2025 to 38% in March 2026. Ranking well still helps, but it is no longer the thing being measured.",
+      },
+      {
+        question: "Should I publish a separate page for every fan-out sub-question?",
+        answer:
+          "No. Google's own spam guidance calls mass-produced fan-out pages “scaled content abuse”. One strong page per topic that answers the next three to five questions on the same page is what gets pulled into an answer more than once.",
+      },
+      {
+        question: "Do brand mentions matter more than backlinks for AI visibility?",
+        answer:
+          "On the available data, yes. Ahrefs studied 75,000 brands and found web mentions correlate about 3x more strongly with AI Overview visibility than backlinks do (0.664 vs 0.218). Brands in the top quarter for mentions get over 10x more AI Overview mentions than the next quarter. That is correlation, not proof of cause.",
+      },
+      {
+        question: "If 93% of AI Mode sessions are zero-click, is the traffic worth anything?",
+        answer:
+          "The few clicks convert well. Seer found a cited result got roughly 2.3x the CTR of an uncited one on the same page, and cited brands saw 35% more organic and 91% more paid clicks. Ahrefs tracked 12.1% of signups from AI search against 0.5% of traffic. Judge it on signups and revenue, not sessions.",
+      },
+      {
+        question: "Do I need an llms.txt file to rank in AI Mode?",
+        answer:
+          "No. Google has said Search ignores it. The same goes for secret AI schema and third-party tools claiming access to Google's AI data — Google says no third-party tool has that access.",
+      },
+      {
+        question: "Why do my AI Mode citations keep changing week to week?",
+        answer:
+          "Because the surface reshuffles. SISTRIX re-checked 82,619 prompts over 17 weeks and found AI Mode cites 14–16 domains per answer with 56% changing week to week. But 86.5% of prompts kept a stable core of 1–5 domains, so report trends over months rather than weekly screenshots, and aim for the core.",
+      },
+    ],
+  },
+  {
     id: 16,
     title: "5 Monetization Models That Are Secretly Growth Engines",
     excerpt:

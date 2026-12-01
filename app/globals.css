@@ -1890,3 +1890,186 @@
     }
   }
 }
+
+
+/* ── "How to rank in Google AI Mode" ──────────────────────────────────
+   Scoped to `.am`, so none of it reaches the rest of the site.
+
+   The page is laid out the way Rebellions lay out their engineering
+   write-ups: a narrow left rail carrying the byline and the contents,
+   the argument set in a column offset to the right of it, and every
+   figure breaking out of that column into a wider band of its own.
+
+   Two measures, and the offset between them is the whole look:
+
+     --am-wide   1340px   the page container, which the hero fills
+     --am-fig    1120px   the band every figure sits in, inset from it
+                          and so sitting LEFT of the text it explains
+
+   Unlike the monetization teardown, this one FOLLOWS THE READER'S
+   THEME. The reference is dark and that is still the page's home key,
+   but a research report gets printed, projected and read at a desk in
+   daylight, so every token below is declared twice: the light set on
+   `.am`, the dark set on `.dark .am`. Nothing in the components picks a
+   colour for itself, so the two versions stay in step.
+
+   The ground and the panel swap roles rather than simply inverting. In
+   dark the ground is deep and panels sit lighter on it; in light the
+   ground is a faint grey and panels are white — which is how the source
+   report itself is printed, and what keeps a chart's white space
+   reading as part of the chart in both.
+
+   Colour is the report's own. One electric blue carries whichever
+   number a chart exists to make, a pale blue carries what that number
+   is being compared against, and everything else is grey. With sixteen
+   charts on one page, a bar that is blue because it was next in the
+   list would cost the page its whole signal.
+   ──────────────────────────────────────────────────────────────────── */
+@layer components {
+  .am {
+    /* ── light ─────────────────────────────────────────────────────
+       The ground is a faint grey rather than white, so a white panel
+       separates from it on its own and the figures need no boxes
+       drawn around them. */
+    --am-bg: 247 248 250;
+    --am-panel: 255 255 255;
+    --am-panel-2: 241 243 246;
+    /* A hairline is ink at low alpha here and light at low alpha in
+       dark mode, so every border, rule and divider flips with one
+       token rather than one per border. */
+    --am-hair: 15 23 42;
+    --am-edge: 15 23 42 / 0.09;
+    --am-title: 15 20 26;
+    --am-body: 71 84 97;
+    --am-dim: 118 128 140;
+
+    --am-blue: 37 99 235;
+    /* The blue that carries TYPE rather than fill. On white it has to
+       go darker than the fill blue to clear 4.5:1; in dark it goes
+       lighter for the same reason. */
+    --am-blue-lit: 29 78 216;
+    --am-blue-pale: 164 190 250;
+    --am-navy: 18 42 99;
+    /* A solid, not a tint: a grey bar has to read as a bar on white
+       and on near-black, and one alpha cannot do both. */
+    --am-grey: 203 208 214;
+    --am-amber: 176 106 8;
+    --am-rose: 203 42 42;
+
+    --am-wide: 1340px;
+    --am-fig: 1120px;
+
+    background-color: rgb(var(--am-bg));
+    color: rgb(var(--am-body));
+
+    /* Shared components that land on this page — the nav, the footer,
+       the cards under "read next" — paint `bg-background`. Point it at
+       the page's own ground so they do not seam against it. */
+    --background: 220 23% 97%;
+  }
+
+  /* ── dark: the reference's own key ───────────────────────────────── */
+  .dark .am {
+    --am-bg: 27 31 35;
+    --am-panel: 34 39 45;
+    --am-panel-2: 42 48 55;
+    --am-hair: 255 255 255;
+    --am-edge: 255 255 255 / 0.05;
+    --am-title: 246 248 250;
+    --am-body: 154 163 172;
+    --am-dim: 112 121 130;
+
+    --am-blue-lit: 96 143 246;
+    --am-grey: 96 103 112;
+    --am-amber: 217 160 42;
+    --am-rose: 244 128 128;
+
+    --background: 210 13% 12%;
+  }
+
+  /* ── type ──────────────────────────────────────────────────────── */
+
+  /* The reference sets its headings LIGHT and large rather than bold and
+     tight — the opposite of the rest of this site, and the single thing
+     that makes the page read as an engineering note instead of a pitch. */
+  .am-display {
+    color: rgb(var(--am-title));
+    font-weight: 400;
+    letter-spacing: -0.021em;
+    line-height: 1.14;
+  }
+
+  /* On white, 400 at display size goes thin and loses the baseline the
+     dark version has, so light mode carries one step more weight. */
+  html:not(.dark) .am-display {
+    font-weight: 500;
+  }
+
+  .am-kicker {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    line-height: 1;
+    color: rgb(var(--am-dim));
+  }
+
+  /* ── containers ────────────────────────────────────────────────── */
+
+  /* The outline capsule the reference puts above each figure. It names
+     the drawing; the "Figure n:" line under it does the citing. */
+  .am-capsule {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid rgb(var(--am-hair) / 0.22);
+    border-radius: 999px;
+    padding: 0.6rem 1.35rem;
+    color: rgb(var(--am-title));
+    font-size: 17px;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+  }
+
+  /* Every panel on the page: the figure grounds, the stat cards, the
+     case-study cards. One object type, one radius, no shadow — the edge
+     carries in light mode, the fill carries in dark. */
+  .am-panel {
+    background-color: rgb(var(--am-panel));
+    border: 1px solid rgb(var(--am-edge));
+    border-radius: 20px;
+  }
+
+  /* ── data ──────────────────────────────────────────────────────── */
+
+  /* Bars run out from nothing the first time they are seen. Transition
+     rather than keyframes, so the resting state is the real value and a
+     reader with JavaScript off or reduced motion asked for gets the
+     finished chart rather than an empty one. */
+  .am-run {
+    transition: width 1000ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .am-grow {
+    transition: height 900ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .am-lift {
+    transition: transform 200ms cubic-bezier(0.22, 0.61, 0.36, 1),
+                background-color 200ms linear;
+  }
+
+  .am-lift:hover {
+    transform: translateY(-3px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .am-run,
+    .am-grow,
+    .am-lift,
+    .am-lift:hover {
+      transition: none;
+      transform: none;
+    }
+  }
+}
