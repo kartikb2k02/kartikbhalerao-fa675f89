@@ -16,10 +16,18 @@ Every figure is from the article, which carries the sources.
 
 `node banners/ai-mode.mjs`
 
-- `linkedin/ai-mode-banner.png` — 1200x627, the landscape slot a LinkedIn
-  post attachment takes. One image, not a carousel.
+- `linkedin/ai-mode-banner.png` — 1080x1350, the 4:5 portrait slot, which
+  is the most feed height LinkedIn gives a single image. One image, not a
+  carousel.
 
-It takes the article's own identity (near-black, one electric blue)
-rather than the white look of the monetization set: LinkedIn is a wall of
-white cards, so a dark banner is what stops a thumb, and the reader lands
-on a page that looks like what they tapped.
+Built to the skeleton of the reference post it was briefed against ("3
+Step User Activation"): warm off-white with a graph-paper grid, one
+chunky headline, a hero diagram carrying the argument, elbow connectors
+dropping into three pastel cards, author and avatar bottom right.
+
+The point of that format is that it EXPLAINS rather than announces. The
+hero is the report's own mechanism — one question fans out into several
+searches, they come back as one answer citing 14–16 domains, and almost
+nobody clicks. The three cards are the findings that decide whether you
+are in that answer, which is why their connectors come off the answer
+and not off the headline.
