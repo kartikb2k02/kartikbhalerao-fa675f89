@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     type: "website",
     url: BASE_URL,
     siteName: SITE_NAME,
-    images: [{ url: "/og/home.png", width: 1200, height: 630, alt: `${SITE_NAME} — building, scaling and growing products` }],
+    images: [{ url: "/og/home.png", width: 1200, height: 630, alt: `${SITE_NAME} — Growth & Product` }],
   },
   twitter: {
     card: "summary_large_image",
