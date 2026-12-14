@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { blogPosts } from "@/data/blogPosts";
 import { getMarkdownContent } from "@/lib/getMarkdownContent";
 import { BlogPostDetail } from "@/components/BlogPostDetail";
 import { MonetizationGrowthDetail } from "@/components/MonetizationGrowthDetail";
 import { AiModeRankingDetail } from "@/components/AiModeRankingDetail";
-import { pageMetadata, toOgImage, absoluteUrl, BASE_URL } from "@/lib/seo";
+import { PostQuantumDetail } from "@/components/PostQuantumDetail";
+import { pageMetadata, toOgImage, absoluteUrl, BASE_URL, jsonLdHtml } from "@/lib/seo";
 
 const publishedPosts = blogPosts.filter((post) => !post.comingSoon);
 
@@ -42,12 +44,12 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
           <p className="text-slate-500 mb-4">Post not found</p>
-          <a
+          <Link
             href="/blog"
             className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-violet-600 text-white text-sm font-medium hover:bg-violet-700"
           >
             Back to Blog
-          </a>
+          </Link>
         </div>
       </div>
     );
@@ -62,6 +64,8 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
       <MonetizationGrowthDetail post={post} />
     ) : post.slug === "how-to-rank-in-google-ai-mode" ? (
       <AiModeRankingDetail post={post} />
+    ) : post.slug === "post-quantum-is-now-post-ai" ? (
+      <PostQuantumDetail post={post} />
     ) : null;
 
   const content = custom ? "" : getMarkdownContent(post.slug, post);
@@ -94,9 +98,9 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
       {faqJsonLd && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(faqJsonLd) }} />
       )}
       {custom ?? (
         <div className="min-h-screen w-full text-foreground relative bg-background">

@@ -26,6 +26,62 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    id: 18,
+    title: "Post-Quantum Is Now Post-AI",
+    excerpt:
+      "On Dec 2 the NSA told the owners of America's most sensitive systems to move to post-quantum cryptography immediately. The new reason wasn't a quantum computer \u2014 it was AI. The timeline, the math, what seven agencies and vendors actually said, and the six moves the NSA wants.",
+    category: "ai",
+    date: "2026-12-03",
+    readTime: "10 min read",
+    tags: [
+      "Post-Quantum Cryptography",
+      "AI Safety",
+      "Security",
+      "NSA",
+      "Product Strategy",
+    ],
+    image: "/lovable-uploads/blog/post-quantum-is-now-post-ai.webp",
+    slug: "post-quantum-is-now-post-ai",
+    featured: true,
+    faq: [
+      {
+        question: "Did an AI model break post-quantum cryptography?",
+        answer:
+          "No. Anthropic published four lattice papers on Nov 30, 2026, credited to an unreleased Claude model, describing a new quantum algorithm against the math behind ML-KEM and ML-DSA. At the key sizes anyone actually ships it needs on the order of 2^1000 operations \u2014 the authors call it \u201cgalactic\u201d. For scale, there are roughly 2^266 atoms in the observable universe. Nothing deployed is at risk today, and the result needs a large quantum computer that does not exist.",
+      },
+      {
+        question: "Why did the NSA tell everyone to migrate immediately, then?",
+        answer:
+          "Because of what the finding implies rather than what it does. The Dec 1, 2026 advisory cites \u201crecent discoveries\u201d from frontier AI companies, plural, and no official statement has named them all. The worry is pace: AI is now producing new cryptanalytic math faster than standards bodies can respond, so the defense the NSA asks for is the ability to swap algorithms quickly, not a particular algorithm.",
+      },
+      {
+        question: "What is the actual deadline \u2014 2035?",
+        answer:
+          "2035 is the end state, not the start line. The first hard gate is Jan 1, 2027: from that date, new US national security system purchases must support CNSA 2.0. Executive Order 14412 sets Dec 31, 2030 for post-quantum key establishment and Dec 31, 2031 for signatures on federal high-value systems, and NIST IR 8547 (final, Oct 27, 2026) deprecates RSA and ECC after 2030 before disallowing them after 2035. The UK NCSC's date for top-priority work is Jan 1, 2031.",
+      },
+      {
+        question: "What are the six things the NSA wants done?",
+        answer:
+          "In its own order, which runs from broadest reach to hardest: inventory your cryptography (TLS, IPsec, SSH, certificates, code signing, Wi-Fi, identity); move TLS to 1.3 with hybrid post-quantum key exchange; stand up post-quantum trust roots; reissue certificates and re-sign code, firmware and update packages; apply vendor updates and then lock products to the approved profile; and isolate whatever cannot be upgraded while planning its hardware refresh. Moving to CNSA 1.0 is explicitly allowed as a stopgap.",
+      },
+      {
+        question: "Why is this a product problem rather than a security ticket?",
+        answer:
+          "Because firmware signatures and hardware roots of trust are hard to change over a device's life, so a device bought without post-quantum support may need to be physically replaced. Acquisition cycles run 18 to 36 months, which means a system ordered in Dec 2026 arrives between mid-2028 and the end of 2029 \u2014 right before national security system signing has to be post-quantum only. The decision that creates the problem is a purchasing decision made today.",
+      },
+      {
+        question: "Does any of this change AES or SHA?",
+        answer:
+          "Barely. Only public-key cryptography moves: key exchange goes to ML-KEM-1024, signatures to ML-DSA-87, and firmware and software signing to LMS or XMSS (LMS SHA-256/192 recommended) or ML-DSA-87. AES-256 is unchanged, and hashing stays at SHA-384 or moves to SHA-512.",
+      },
+      {
+        question: "Is the migration actually achievable?",
+        answer:
+          "The evidence says yes for the traffic layer. Cloudflare reported post-quantum encryption on 65%+ of human traffic in Apr 2026, 67%+ of browser traffic in Jun 2026 and 73% of human traffic by Dec 2026. That share moved almost entirely through TLS configuration and vendor updates, which is also move two on the NSA's list.",
+      },
+    ],
+  },
+  {
     id: 17,
     title: "How to Rank in Google AI Mode",
     excerpt:

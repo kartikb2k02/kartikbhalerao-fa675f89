@@ -2073,3 +2073,125 @@
     }
   }
 }
+
+
+/* ── "Post-quantum is now post-AI" ────────────────────────────────────
+   The second report built on the `.am` layout, and the only thing it
+   changes is the colour.
+
+   Reusing `.am` wholesale is the point. Both posts are five-page
+   research reports with the same anatomy — a byline rail, an argument
+   column offset from it, and figures breaking out into a wider band —
+   so the layout, the type scale and the figure chrome are shared code.
+   A reader who has read one knows how to read the other.
+
+   What the two do not share is the palette. The AI Mode report is
+   printed in electric blue; this one is printed in the coral, navy and
+   teal of the NSA teardown, on the cream the PDF uses as its ground.
+   So `.pq` re-points the accent tokens and nothing else: every
+   component keeps reading `--am-blue`, and gets coral instead.
+
+   The accent is a DEEP coral rather than the PDF's brighter one. The
+   same token fills bar charts (where any coral works) and sits behind
+   white 14px button type (where the PDF's does not clear 4.5:1), and
+   one token cannot be two values — so it goes to the darker end and
+   the charts live with it.
+
+   `--am-teal` is new, and is the one token this page adds: the report
+   uses teal for "this is fine / already done" against coral's "this is
+   the deadline", and that pairing carries several figures on its own.
+   ──────────────────────────────────────────────────────────────────── */
+@layer components {
+  .am.pq {
+    /* The PDF's cream, not the AI Mode report's cool grey. */
+    --am-bg: 251 247 242;
+    --am-panel: 255 255 255;
+    --am-panel-2: 245 240 232;
+    --am-hair: 29 42 68;
+    --am-edge: 29 42 68 / 0.1;
+    --am-title: 26 38 62;
+    --am-body: 74 85 104;
+    --am-dim: 125 133 146;
+
+    /* Coral, deep enough to carry white button type at 14px. */
+    --am-blue: 200 62 28;
+    --am-blue-lit: 185 56 24;
+    --am-blue-pale: 248 196 178;
+    /* The report's third colour: the stat blue on page 2. */
+    --am-navy: 61 90 152;
+    --am-grey: 206 203 197;
+    --am-amber: 173 110 12;
+    --am-rose: 185 56 24;
+    /* "Already done" against coral's "still to do". */
+    --am-teal: 15 118 110;
+
+    --background: 33 53% 97%;
+  }
+
+  .dark .am.pq {
+    --am-bg: 26 29 33;
+    --am-panel: 33 37 43;
+    --am-panel-2: 42 47 54;
+    --am-hair: 255 255 255;
+    --am-edge: 255 255 255 / 0.055;
+    --am-title: 247 246 243;
+    --am-body: 160 166 175;
+    --am-dim: 116 123 133;
+
+    --am-blue-lit: 255 138 102;
+    --am-blue-pale: 158 92 68;
+    --am-navy: 143 168 220;
+    --am-grey: 98 104 112;
+    --am-amber: 217 160 42;
+    --am-rose: 244 128 128;
+    --am-teal: 45 212 191;
+
+    --background: 215 12% 12%;
+  }
+
+  /* Panels here are drawn, not floated: a hairline and a flat fill, no
+     drop shadow. A soft shadow under every rounded box is the house
+     style of every generated dashboard on the internet, and on a page
+     that is mostly charts it also fuzzes the one edge a reader uses to
+     tell a figure from the page. */
+  .am.pq .am-panel {
+    border-radius: 14px;
+    box-shadow: none;
+  }
+
+  /* The figure label is a label, not a chip. It sits on the baseline
+     with a rule running off to the right margin, the way a plate is
+     labelled in print. */
+  .am.pq .am-capsule {
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: rgb(var(--am-title));
+  }
+
+  /* A numeral set large and pale, for the section marks down the left
+     edge. Lining figures so 01 and 07 occupy the same width. */
+  .am.pq .pq-numeral {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.04em;
+    line-height: 0.82;
+    color: rgb(var(--am-blue) / 0.22);
+  }
+
+  .dark .am.pq .pq-numeral {
+    color: rgb(var(--am-blue-lit) / 0.3);
+  }
+
+  /* A figure that is allowed to leave the figure measure and run the
+     full page width. Used once, on the deadline chart, because that one
+     is the argument and the rest are evidence for it. */
+  .am.pq .pq-bleed {
+    max-width: var(--am-wide);
+  }
+}
