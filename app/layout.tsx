@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { GeistMono } from "geist/font/mono";
 import { Providers } from "@/components/Providers";
+import { jsonLdHtml } from "@/lib/seo";
 import "./globals.css";
 
 const BASE_URL = "https://kartikbhalerao.in";
@@ -77,7 +78,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: jsonLdHtml(personJsonLd) }}
         />
       </head>
       <body>

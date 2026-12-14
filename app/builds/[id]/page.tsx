@@ -4,7 +4,7 @@ import { Nav } from "@/components/home/Nav";
 import { SiteFooter } from "@/components/home/SiteFooter";
 import { caseStudies, getCaseStudyById } from "@/data/caseStudies";
 import { CaseStudyDetailView } from "@/components/CaseStudyDetailView";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, jsonLdHtml } from "@/lib/seo";
 
 export function generateStaticParams() {
   return caseStudies.map((cs) => ({ id: cs.id }));
@@ -87,7 +87,7 @@ export default async function CaseStudyDetail({ params }: { params: Promise<{ id
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }}
       />
       <CaseStudyDetailView caseStudy={caseStudy} />
     </>

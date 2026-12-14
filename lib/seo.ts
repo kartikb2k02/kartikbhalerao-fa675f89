@@ -78,3 +78,16 @@ export function pageMetadata({
     },
   };
 }
+
+/**
+ * JSON-LD serialized for safe embedding in a `<script type="application/ld+json">`.
+ *
+ * `JSON.stringify` does not escape `<`, so a value containing `</script>`
+ * closes the tag early — breaking the structured data and opening an injection
+ * path. Next's JSON-LD guide calls for replacing `<` with its unicode escape,
+ * which JSON parsers read back as the identical character. Nothing in the
+ * content hits this today; a future "<2s load time" in an excerpt would.
+ */
+export function jsonLdHtml(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}
