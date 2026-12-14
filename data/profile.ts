@@ -105,7 +105,7 @@ export const roles: Role[] = [
     company: "Decision Machine",
     location: "Pune, Full-Time",
     start: "Jun 2024",
-    end: "Present",
+    end: "Dec 2026",
     current: true,
     // details.md §2, opening sentence — his words.
     summary:
